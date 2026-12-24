@@ -26,7 +26,7 @@ class JumbotronSeeder extends Seeder
         Jumbotron::create([
             'title' => 'Kaca Film 3M Crystalline Series',
             'desc' => 'Teknologi terdepan untuk perlindungan maksimal kendaraan Anda.',
-            'link' => '/detail-produk/3M-Crystalline',
+            'link' => '/detail-produk/3m-crystalline',
             'image' => 'jumbotrons/product1.jpg',
         ]);
 

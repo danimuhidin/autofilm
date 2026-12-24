@@ -103,7 +103,7 @@
                                         {{ $product->irr }}</li>
                                     <li><i class="fas fa-star fa-fw"></i> <strong>TSER :</strong> {{ $product->tser }}</li>
                                 </ul>
-                                <a href="{{ URL::to('detail-produk/' . $product->id) }}"
+                                <a href="{{ route('detail-produk', $product->slug) }}"
                                     class="btn btn-merah mt-auto">Lihat
                                     Detail</a>
                             </div>

@@ -7,6 +7,8 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
@@ -24,8 +26,13 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge([
+            'slug' => filled($request->input('slug')) ? Str::slug($request->input('slug')) : null,
+        ]);
+
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
+            'slug' => ['nullable', 'string', 'max:255', Rule::unique('products', 'slug')],
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'img1' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'img2' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -84,8 +91,14 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $product = Product::findOrFail($id);
+        $request->merge([
+            'slug' => filled($request->input('slug')) ? Str::slug($request->input('slug')) : null,
+        ]);
+
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
+            'slug' => ['nullable', 'string', 'max:255', Rule::unique('products', 'slug')->ignore($product->id)],
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'img1' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'img2' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -101,7 +114,6 @@ class ProductController extends Controller
             ], 422);
         }
 
-        $product = Product::findOrFail($id);
         $data = $request->except(['icon', 'img1', 'img2', 'img3', 'img4', 'img5']);
 
         if ($request->hasFile('icon')) {

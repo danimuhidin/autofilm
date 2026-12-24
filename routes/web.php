@@ -13,7 +13,7 @@ Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/outlet', [HomeController::class, 'outlet'])->name('outlet');
 Route::get('/partner', [HomeController::class, 'partner'])->name('partner');
 Route::get('/produk', [HomeController::class, 'produk'])->name('produk');
-Route::get('/detail-produk/{id}', [HomeController::class, 'detail_produk'])->name('detail-produk');
+Route::get('/detail-produk/{slug}', [HomeController::class, 'detail_produk'])->name('detail-produk');
 Route::get('/kategori-produk', [HomeController::class, 'kategori_produk'])->name('kategori-produk');
 Route::get('/artikel', [HomeController::class, 'artikel'])->name('artikel');
 Route::get('/artikel/{slug}', [HomeController::class, 'artikel_detail'])->name('artikel-detail');

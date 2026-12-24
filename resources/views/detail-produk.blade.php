@@ -188,7 +188,7 @@
                                 <p class="card-text text-white-50 small">
                                     {{ $otherProduct->short_desc }}
                                 </p>
-                                <a href="{{ URL::to('detail-produk/' . $otherProduct->id) }}"
+                                <a href="{{ route('detail-produk', $otherProduct->slug) }}"
                                     class="btn btn-merah mt-2">Lihat
                                     Detail</a>
                             </div>

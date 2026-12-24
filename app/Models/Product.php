@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Product extends Model
 {
@@ -11,6 +12,7 @@ class Product extends Model
 
     protected $fillable = [
         'name',
+        'slug',
         'icon',
         'vlt',
         'uvr',
@@ -30,6 +32,26 @@ class Product extends Model
         'img5',
         'term_desc',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Product $product): void {
+            if (blank($product->slug)) {
+                $baseSlug = Str::slug($product->name) ?: 'product';
+                $slug = $baseSlug;
+                $suffix = 2;
+
+                while (static::query()
+                    ->where('slug', $slug)
+                    ->when($product->exists, fn ($query) => $query->where('id', '!=', $product->id))
+                    ->exists()) {
+                    $slug = $baseSlug . '-' . $suffix++;
+                }
+
+                $product->slug = $slug;
+            }
+        });
+    }
 
     /**
      * Relasi dengan ProductType (One to Many)

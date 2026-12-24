@@ -108,6 +108,12 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="form-group">
+                            <label for="slug">Slug URL</label>
+                            <input type="text" class="form-control" id="slug" name="slug"
+                                placeholder="Kosongkan untuk dibuat otomatis dari nama produk">
+                            <span class="text-danger error-text slug_error"></span>
+                        </div>
 
                         <hr>
                         <h6>Spesifikasi</h6>
@@ -528,6 +534,7 @@
                 success: function(data) {
                     $('#product_id').val(data.id);
                     $('#name').val(data.name);
+                    $('#slug').val(data.slug);
                     $('#vlt').val(data.vlt);
                     $('#uvr').val(data.uvr);
                     $('#irr').val(data.irr);

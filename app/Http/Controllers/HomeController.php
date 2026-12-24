@@ -55,11 +55,11 @@ class HomeController extends Controller
         return view('produk', compact('hero', 'products'));
     }
 
-    public function detail_produk($id)
+    public function detail_produk($slug)
     {
         $hero = Hero::where('id', 1)->first();
-        $product = Product::with('types')->findOrFail($id);
-        $otherProducts = Product::where('id', '!=', $id)->get();
+        $product = Product::with('types')->where('slug', $slug)->firstOrFail();
+        $otherProducts = Product::where('id', '!=', $product->id)->get();
         $type = $product->types;
         return view('detail-produk', compact('hero', 'product', 'otherProducts'));
     }

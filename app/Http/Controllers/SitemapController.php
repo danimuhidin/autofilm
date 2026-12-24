@@ -45,7 +45,7 @@ class SitemapController extends Controller
         $products = Product::all();
         foreach ($products as $product) {
             $sitemap .= '<url>';
-            $sitemap .= '<loc>' . route('detail-produk', $product->id) . '</loc>';
+            $sitemap .= '<loc>' . route('detail-produk', $product->slug) . '</loc>';
             $sitemap .= '<lastmod>' . $product->updated_at->format('Y-m-d') . '</lastmod>';
             $sitemap .= '<changefreq>monthly</changefreq>';
             $sitemap .= '<priority>0.8</priority>';

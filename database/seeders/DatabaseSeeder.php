@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -23,7 +22,19 @@ class DatabaseSeeder extends Seeder
         // ]);
         $this->call([
             AdminUserSeeder::class,
-            // Anda bisa menambahkan seeder lain di sini
+            BioSeeder::class,
+            ContactSeeder::class,
+            GallerySeeder::class,
+            HeroSeeder::class,
+            JumbotronSeeder::class,
+            MissionSeeder::class,
+            OutletSeeder::class,
+            PartnerSeeder::class,
+            PostSeeder::class,
+            ProductSeeder::class,
+            TestimonialSeeder::class,
+            VisionSeeder::class,
+            YoutubeSeeder::class,
         ]);
     }
 }

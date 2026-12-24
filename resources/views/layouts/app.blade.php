@@ -216,11 +216,12 @@
         <div class="wa-bubble-wrapper">
             <div id="wa-menu">
                 @foreach ($waBubble as $contact)
-                    <a class="wa-link-track" data-name="{{ $contact->name }}"
-                        href="https://wa.me/{{ format_whatsapp($contact->telp) }}" target="_blank">
-                        <i class="fas fa-map-pin"></i> {{ $contact->name }}
-                    </a>
-                @endforeach
+    <a class="wa-link-track" data-name="{{ $contact->name }}"
+        href="https://wa.me/{{ format_whatsapp($contact->telp) }}?text={{ urlencode('Halo, Mantra Sakti saya tertarik pasang kaca film. Apa saja keunggulan dan merk apa saja yang tersedia?') }}&type=phone_number&app_absent=0"
+        target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-map-pin"></i> {{ $contact->name }}
+    </a>
+@endforeach
             </div>
             <div id="wa-toggle">
                 <i class="fab fa-whatsapp"></i>
